@@ -1,0 +1,349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Integer partition statistics; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Andrews and Hopkins's excedance parity prediction:\\a counterexample and joint counting identity}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore;\\\small ChronoAI Pte Ltd, Singapore}
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Applying the Durfee rectangle formula to the parity prediction of
+Andrews and Hopkins (arXiv:2611.00435v1, 30 October 2026, \S2, p.~4,
+paragraph after Corollary~7 introducing Table~1), we find the first
+counterexample in the proposed range $n\geq12$ at $n=28$.
+There are $1850$ partitions with an even number of excedances and $1868$
+with an odd number, in agreement with Heinz's table in OEIS A353318.
+We combine the two statistics in Andrews and Hopkins's Theorems~6 and~13
+and show that the signed deficiency count equals the self-conjugate
+count even at fixed Durfee size and fixed combined multiplicities
+outside the square. We also correct the parity formulas in
+Corollaries~7 and~15.
+\end{abstract}
+
+\section{The prediction and its first counterexample}
+A partition of a nonnegative integer $n$ is a weakly decreasing list
+$\lambda=(\lambda_1,\ldots,\lambda_\ell)$ of positive integers summing to
+$n$, with the empty list allowed for $n=0$. An \emph{excedance} is an index
+$i\in\{1,\ldots,\ell\}$ with $\lambda_i>i$. Write $c_k(n)$ for the number
+of partitions of $n$ with $k$ excedances, and let $E(n)$ and $O(n)$ be the
+sums of $c_k(n)$ over even and odd $k$, respectively. Thus
+$c_k(n)=\operatorname{exc}(n,k)$ in the notation of Andrews and Hopkins.
+For the difference $E(n)-O(n)$ in Table~1 (p.~5), they write
+\textquotedblleft Computations suggest that the difference remains positive for
+$n\geq 12$.\textquotedblright\ \cite[p.~4]{source}
+
+\begin{theorem}\label{thm:main}
+Let $E(n)$ and $O(n)$ count partitions of $n$ with respectively an even
+and an odd number of indices $i\ge1$ satisfying $\lambda_i>i$.
+For $12\le n<28$ one has $E(n)>O(n)$. At $n=28$ one has
+$E(28)=1850$ and $O(28)=1868$. Thus $28$ is the least $n\geq12$ for which
+$E(n)\le O(n)$.
+\end{theorem}
+
+\begin{proof}
+The excedance indices form an initial segment: if $\lambda_i>i$ and $j<i$,
+then $\lambda_j\geq\lambda_i>j$. Extend $\lambda$ by zeros beyond its length.
+For $k\geq1$, exactly $k$ excedances means $\lambda_k\geq k+1$ and
+$\lambda_{k+1}\leq k+1$. Remove a rectangle of height $k$ and width $k+1$
+from the first $k$ rows. The entries to its right form a partition with at
+most $k$ parts after zeros are removed; the rows below form a partition with
+parts at most $k+1$. Conversely, pad the first partition to $k$ entries,
+add $k+1$ to each, and append the second partition. The join is weakly
+decreasing because all appended parts are at most $k+1$. This construction
+is also valid for $k=0$: the rectangle and right-hand partition are empty
+and the original parts are all $1$.
+
+For a formal variable $q$ and $m\geq0$, put
+$D_m(q)=\prod_{j=1}^{m}(1-q^j)$, with $D_0(q)=1$. By conjugation, partitions
+with at most $k$ parts have the same series as those with parts at most $k$.
+The multiplicities of parts then give
+\begin{equation}\label{eq:gf}
+\sum_{n\geq0} c_k(n)q^n=\frac{q^{k(k+1)}}{D_k(q)D_{k+1}(q)}.
+\end{equation}
+This is the $m=1$ case of the Durfee rectangle formula described by
+S.~Hopkins \cite{mo}. Equivalently, take $d=k+1$ in B.~Hopkins's
+fixed-point series \cite[Proposition~2.1, p.~3 of the preprint]{fixed}
+and divide by $q^{k+1}$ to delete the fixed part, as in \S2 below.
+One can also collect the coefficient of
+$w^k$ in the proof of Andrews and Hopkins's Theorem~6,
+equation~(5) \cite[p.~3]{source}. The partition
+triangle was entered by Wiseman in OEIS A353318 in 2022. Jovovic added
+the column formula on 20 November 2026, and Heinz's table added that day
+contains the complete counts used below \cite{oeis}.
+
+Here are the finite coefficient calculations. Start with the array
+$a_0=1$, $a_h=0$ for integers $1\leq h\leq n-k(k+1)$. For each factor
+$(1-q^j)^{-1}$ in the product on the right of \eqref{eq:gf}, update
+$a_h\gets a_h+a_{h-j}$ in increasing order for $h=j,\ldots,n-k(k+1)$.
+The update is exact: if $a_h^{\rm old}$ is the incoming coefficient, the
+outgoing coefficient satisfies $a_h^{\rm new}=a_h^{\rm old}+a_{h-j}^{\rm new}$,
+with coefficients at negative indices zero. The final entry is $c_k(n)$;
+if $k(k+1)>n$ the count is zero. For $n=28$ this gives
+\[
+\begin{array}{c|rrrrr}
+k&0&1&2&3&4\\\hline
+c_k(28)&1&196&1690&1672&159
+\end{array}
+\]
+The even sum is $1+1690+159=1850$ and the odd sum is $196+1672=1868$.
+The same row occurs at indices $100$ through $104$ of Heinz's flattened
+table (OEIS A353318, revision~26 \cite{oeis}).
+For $n=12,\ldots,27$, the same updates give $E(n)-O(n)$ in order:
+\[
+\begin{gathered}
+3,\ 13,\ 27,\ 44,\ 65,\ 89,\ 115,\ 142,\\
+169,\ 192,\ 210,\ 219,\ 215,\ 194,\ 152,\ 82.
+\end{gathered}
+\]
+\end{proof}
+
+\paragraph{Parity convention.}
+For $F(q,w)=\sum_{n,k\geq0}c_k(n)q^nw^k$, the even and odd series are
+$(F(q,1)+F(q,-1))/2$ and $(F(q,1)-F(q,-1))/2$, respectively.
+In Corollary~7 of \cite{source}, the displayed series labelled even and
+odd appear in the opposite order; the displayed difference and Table~1
+use even minus odd. The difference at $n=28$ is therefore negative.
+
+\section{Consequences of the rectangle decomposition}
+Write $C_k(q)=\sum_{n\geq0}c_k(n)q^n$ and $P(q)=\sum_{n\geq0}p(n)q^n$,
+where $p(n)$ counts all partitions. Set $c_k(n)=p(n)=0$ for $n<0$.
+
+\begin{corollary}
+Let $c_k(n)$ count partitions of $n$ with exactly $k$ indices $i$ for
+which $\lambda_i>i$. Let $U(s,h)$ count ordered lists of positive integers summing to $s$
+that weakly increase and then weakly decrease, with maximum $h$.
+For $n\geq k(k+1)$ and $k\geq0$,
+\[
+c_k(n)=U(n+1-k^2,k+1).
+\]
+\end{corollary}
+\begin{proof}
+Split at the first maximum $k+1$. The parts before it are at most $k$,
+those after it at most $k+1$. Thus the series for $U(s,k+1)$ in $s$ is
+$q^{k+1}/(D_k(q)D_{k+1}(q))$. Multiplication by $q^{k^2-1}$
+gives \eqref{eq:gf}, including $k=0$.
+\end{proof}
+The shift is implicit in B.~Hopkins's lecture \cite[pp.~43 and 47]{talk}.
+Writing $f(N,h)$ for the number of partitions of $N$ with $\lambda_h=h$,
+Hopkins gives $c_k(n)=f(n+k+1,k+1)$ and $U(s,h)=f(s+h(h-1),h)$.
+Taking $h=k+1$ and $s=n+1-k^2$ gives the same argument $n+k+1$.
+In Critzer's OEIS A229706, Heinz's
+2013 table \cite{unimodal} therefore supplies the row for $28$ at
+indices $407,380,303,194,83$, respectively.
+
+\begin{corollary}
+Let $p(n)$ count partitions of $n$ and $c_k(n)$ those with exactly $k$
+indices $i$ satisfying $\lambda_i>i$, both zero for negative $n$.
+For $k\geq1$ and $n\geq0$, the recurrence of \cite[Corollary~12]{source}
+extends to the full range with these conventions,
+\[
+c_k(n)=c_k(n-k)+c_k(n-k-1)-c_k(n-2k-1)+c_{k-1}(n-2k).
+\]
+Also $\sum_{k\geq0}c_k(n+k)=p(n)+p(n-1)$ for $n\geq0$, as in
+\cite[Corollary~10]{source}.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:gf} gives
+$(1-q^k)(1-q^{k+1})C_k(q)=q^{2k}C_{k-1}(q)$, which yields the recurrence
+by coefficient extraction. For the antidiagonal sum, use
+\[
+\sum_{k\geq0}q^{-k}C_k(q)
+=\sum_{k\geq0}\frac{q^{k^2}}{D_k(q)^2}
+  +q\sum_{k\geq0}C_k(q)=(1+q)P(q).
+\]
+Indeed $q^{-k}C_k(q)(1-q^{k+1})=q^{k^2}/D_k(q)^2$.
+The first sum counts partitions by Durfee square size, the second sum
+by excedance count (before multiplication by $q$).
+\end{proof}
+
+The diagonal sum $\sum_{k\geq0}c_k(n-k)$ counts partitions of $n+1$
+having a fixed point (an index $i$ with $\lambda_i=i$).
+Insert $k+1$ after the first $k$ parts, which the rectangle bounds permit.
+Conversely, deleting the unique fixed point $k+1$ leaves exactly $k$
+excedances. This is the bijection of \cite[Theorem~11, p.~6]{source},
+also used in \cite[proof of Theorem~1.4]{fixed}. For $n\geq1$ the
+diagonal sum thus counts partitions of $n+1$ with positive crank,
+as in Andrews and Hopkins \cite[Corollary~9, p.~5]{source}.
+Indeed, Hopkins and Sellers \cite[Theorem~2.1 (i), (iv), p.~5 of the preprint]{hs}
+proved that the fixed-point and positive-crank counts agree at each
+size $N\geq2$. Andrews and Hopkins restate this equality in
+\cite[Proposition~3, p.~2]{source}. Here $N=n+1\geq2$.
+
+\section{Joint counts and deficiency parity}
+Let $e(\lambda)$ be the number of excedances, $b(\lambda)$ the number of
+deficiencies (indices $1\leq i\leq\ell$ with $\lambda_i<i$), and
+$d(\lambda)$ the side length of the Durfee square, the largest $d$ with
+$\lambda_d\geq d$, or zero for the empty partition. Denote
+\[
+H(q,w,z)=\sum_{\lambda}q^{|\lambda|}w^{e(\lambda)}z^{b(\lambda)},
+\]
+where $|\lambda|$ is the sum of the parts and the sum is over all partitions.
+
+\begin{theorem}\label{thm:joint}
+For partitions $\lambda$ of weight $|\lambda|$, let $e(\lambda)$ and
+$b(\lambda)$ count indices $i$ with $\lambda_i>i$ and $\lambda_i<i$,
+respectively. Put $D_d(q)=\prod_{j=1}^d(1-q^j)$.
+The joint generating function $H=\sum_\lambda q^{|\lambda|}w^{e(\lambda)}z^{b(\lambda)}$ is
+\begin{equation}\label{eq:joint}
+H(q,w,z)=1+\sum_{d\geq1}
+\frac{q^{d^2}w^{d-1}(1-q^d+wq^d)}
+{D_d(q)\prod_{j=1}^{d}(1-zq^j)}.
+\end{equation}
+For a fixed Durfee size $d\geq1$, the signed deficiency counts with
+$d-1$ and $d$ excedances, respectively, have series
+\begin{equation}\label{eq:joint-signed}
+\frac{q^{d^2}(1-q^d)}{D_d(q^2)},\qquad
+\frac{q^{d^2+d}}{D_d(q^2)}.
+\end{equation}
+Here each partition contributes its weight $q^{|\lambda|}$ multiplied
+by $(-1)^{b(\lambda)}$.
+\end{theorem}
+\begin{proof}
+Remove the Durfee square. Conjugate the partition to its right to
+obtain a partition with parts at most $d$, and leave the partition
+below the square unchanged (also with parts at most $d$).
+Every part below the square is a deficiency, and the first $d-1$
+rows are excedances. The $d$th row is an excedance exactly when
+the conjugated right partition contains a part $d$. For the right
+partition the factors for $j<d$ are $(1-q^j)^{-1}$; the factor for
+$j=d$, including the extra excedance weight, is
+$1+wq^d/(1-q^d)$. The lower partition has factors
+$(1-zq^j)^{-1}$. Including the square's weight and the initial
+$d-1$ excedances proves \eqref{eq:joint}. At $z=-1$,
+$(1-q^j)(1+q^j)=1-q^{2j}$, which gives \eqref{eq:joint-signed}
+by separating the two powers of $w$.
+\end{proof}
+
+The specializations $z=1$ and $w=1$ recover Theorems~6 and~13 of
+\cite{source}. The joint weighting is an immediate refinement of
+their Durfee-square arguments.
+
+There is also a short deduction of \cite[Corollary~17, p.~10]{source}.
+Weighting each deficiency by $q$ gives
+\[
+H(q,1,q)=(1-q)\sum_{d\geq0}\frac{q^{d^2}}{D_d(q)D_{d+1}(q)}
+=(1-q)(1+q)P(q),
+\]
+by the antidiagonal identity above. Thus the deficiency diagonal sum
+counts partitions with no part $2$, since $1-q^2$ cancels that factor.
+
+\begin{corollary}\label{cor:def}
+For each $n,d\geq0$, count a deficiency at each part $\lambda_i<i$.
+The even-minus-odd deficiency count among
+partitions of $n$ with Durfee size $d$ equals the number of
+self-conjugate partitions of $n$ with Durfee size $d$. This holds
+even when we prescribe, for every $1\leq j\leq d$, the total $m_j$
+of columns of height $j$ to the right and rows of length $j$ below.
+In particular, setting
+$P(q)=\prod_{j\geq1}(1-q^j)^{-1}$ and
+$S(q)=\prod_{j\geq1}(1+q^{2j-1})$, the even and odd deficiency
+generating functions are $(P(q)+S(q))/2$ and $(P(q)-S(q))/2$.
+\end{corollary}
+\begin{proof}
+For fixed multiplicities with $n=d^2+\sum_{j=1}^d jm_j$, choose
+$t_j$ of the $m_j$ parts of size $j$ to go below. Each vector of
+choices specifies one diagram, since the two partitions are sorted.
+The signed sum factors as
+\[
+\prod_{j=1}^d\sum_{t_j=0}^{m_j}(-1)^{t_j}.
+\]
+It vanishes if any $m_j$ is odd and equals one otherwise. Exactly
+in the latter case there is one symmetric diagram, given by
+$t_j=m_j/2$ for all $j$. The empty product includes $d=0$.
+Summing over multiplicities gives $q^{d^2}/D_d(q^2)$, in agreement
+with \eqref{eq:joint-signed} for $d\ge1$.
+Summing over $d$ counts self-conjugate partitions,
+whose diagonal hook lengths are distinct odd positive integers.
+Conversely each decreasing list of distinct odd hook lengths
+specifies a self-conjugate diagram by taking half of each hook
+on either side of the diagonal and one diagonal cell. Hence their
+series is $S(q)$, and the two parity formulas follow by taking
+half the sum and difference with $P(q)$.
+\end{proof}
+
+This proves the match with OEIS A000700, A046682 and A000701 \cite{oeisdef} observed
+after Corollary~15 in \cite{source}. In that corollary the parity signs
+are interchanged and the displayed difference omits the $n=0$ summand
+of equation~(7) at $w=-1$. For any $a$ and integer $m\ge0$ write
+$(a;q)_m=\prod_{j=0}^{m-1}(1-aq^j)$. With
+$(-q;q)_\infty=\prod_{j\geq1}(1+q^j)$, the difference is
+\[
+S(q)=\frac{1+2\sum_{r\geq1}(-q;q)_{r-1}q^{r(r+1)/2}/D_r(q)}
+{(-q;q)_\infty}.
+\]
+Indeed the omitted term is $1/(-q;q)_\infty$, and for $r\geq1$ one has
+$(-1;q)_r=2(-q;q)_{r-1}$. The omitted term affects positive degrees
+as well as the constant term. For example at $q^1$ the printed
+difference has coefficient $2$, whereas the sole partition $(1)$
+has no deficiencies and gives difference $1$.
+
+\paragraph{Proof coverage.}
+Equation~\eqref{eq:gf} is proved by the written rectangle argument. The
+coefficients through $n=28$ are also obtained by listing weakly decreasing
+partitions and counting excedances directly. The
+\href{https://github.com/the-omega-institute/trureturing/blob/b004f338e0135068e9be077ee3abb86442fc248c/D5/S3/Combinatorics/Partitions/AndrewsHopkinsExcedanceParityRefutation.lean}{Lean formalization (revision b004f33)}
+proves $\neg(\forall n\geq12,\ E(n)>O(n))$ using the exact parity counts
+at $28$. The least-counterexample assertion uses the finite coefficient
+calculation above.
+The joint identity, recurrence, antidiagonal sum and deficiency
+identity are written proofs. Joint counts by Durfee size,
+excedances and deficiencies are independently compared with direct
+enumeration for $0\leq n\leq28$.
+
+\begin{thebibliography}{9}
+\bibitem{source} G.~E. Andrews and B. Hopkins,
+\emph{Excedances and Deficiencies of Integer Partitions},
+\href{https://arxiv.org/abs/2611.00435v1}{arXiv:2611.00435v1} (2026).
+\href{https://arxiv.org/html/2611.00435v1\#S2.p7.1}{Posing paragraph in \S2}.
+\bibitem{mo} S. Hopkins, \href{https://mathoverflow.net/a/362035}{MathOverflow answer 362035},
+2 June 2020, last two paragraphs (Durfee rectangles).
+\bibitem{oeis} G. Wiseman (2022), with V. Jovovic and A. P. Heinz (2026),
+\href{https://oeis.org/A353318}{OEIS A353318}, revision~26, 20 November 2026.
+\href{https://oeis.org/A353318/b353318.txt}{Flattened table} of Heinz,
+indices 100--104 for $n=28$.
+\bibitem{talk} B. Hopkins,
+\href{https://pages.mtu.edu/~wjkeith/PartitionsSpecialtySeminar/Brian-Hopkins-Sep2023.pdf}{\emph{Partition Fixed Points: Connections, Generalizations, and Refinements}},
+Seminar in Partition Theory, $q$-Series and Related Topics,
+7 September 2023.
+\bibitem{unimodal} G. Critzer, \href{https://oeis.org/A229706}{OEIS A229706}
+(27 September 2013), unimodal compositions by greatest part.
+\href{https://oeis.org/A229706/b229706.txt}{Table by A. P. Heinz},
+3 October 2013, rows 1--141.
+\bibitem{fixed} B. Hopkins, \emph{Refining Blecher and Knopfmacher's
+integer partition fixed points},
+\href{https://doi.org/10.54550/eca2024v4s4r26}{Enumer. Combin. Appl. \textbf{4} (2024), S2R26}.
+\href{https://arxiv.org/abs/2311.11433v1}{arXiv:2311.11433v1} (2023).
+\bibitem{hs} B. Hopkins and J.~A. Sellers,
+\emph{On Blecher and Knopfmacher's fixed points for integer partitions},
+\href{https://doi.org/10.1016/j.disc.2024.113938}{Discrete Math. \textbf{347} (2024), 113938}.
+\href{https://arxiv.org/abs/2305.05096v1}{arXiv:2305.05096v1} (2023).
+\bibitem{oeisdef} OEIS Foundation Inc., entries
+\href{https://oeis.org/A000700}{A000700},
+\href{https://oeis.org/A046682}{A046682},
+\href{https://oeis.org/A000701}{A000701} (self-conjugate partitions and
+the parity-related counts).
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}

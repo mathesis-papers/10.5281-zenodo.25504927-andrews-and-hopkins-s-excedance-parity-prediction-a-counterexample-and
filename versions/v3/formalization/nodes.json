@@ -1,0 +1,189 @@
+{
+  "nodes": [
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s1",
+      "contributor": null,
+      "identity": "collected:andrews-hopkins-2026-excedance-parity-positivity:3:s1",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "b004f338e0135068e9be077ee3abb86442fc248c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b004f338e0135068e9be077ee3abb86442fc248c/D5/S3/Combinatorics/Partitions/AndrewsHopkinsExcedanceParityRefutation.lean"
+      },
+      "lineage": "collected:andrews-hopkins-2026-excedance-parity-positivity:s1",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "andrews-hopkins-2026-excedance-parity-positivity",
+      "scope": "in_scope",
+      "statement": "Let $E(n)$ and $O(n)$ count partitions of $n$ with respectively an even\nand an odd number of indices $i\\ge1$ satisfying $\\lambda_i>i$.\nFor $12\\le n<28$ one has $E(n)>O(n)$. At $n=28$ one has\n$E(28)=1850$ and $O(28)=1868$. Thus $28$ is the least $n\\geq12$ for which\n$E(n)\\le O(n)$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity",
+      "toolchain": null,
+      "version": 3,
+      "work": "andrews-hopkins-2026-excedance-parity-positivity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s2",
+      "contributor": null,
+      "identity": "collected:andrews-hopkins-2026-excedance-parity-positivity:3:s2",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b004f338e0135068e9be077ee3abb86442fc248c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b004f338e0135068e9be077ee3abb86442fc248c/D5/S3/Combinatorics/Partitions/AndrewsHopkinsExcedanceParityRefutation.lean"
+      },
+      "lineage": "collected:andrews-hopkins-2026-excedance-parity-positivity:s2",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "andrews-hopkins-2026-excedance-parity-positivity",
+      "scope": "in_scope",
+      "statement": "Let $c_k(n)$ count partitions of $n$ with exactly $k$ indices $i$ for\nwhich $\\lambda_i>i$. Let $U(s,h)$ count ordered lists of positive integers summing to $s$\nthat weakly increase and then weakly decrease, with maximum $h$.\nFor $n\\geq k(k+1)$ and $k\\geq0$,\n\\[\nc_k(n)=U(n+1-k^2,k+1).\n\\]",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity",
+      "toolchain": null,
+      "version": 3,
+      "work": "andrews-hopkins-2026-excedance-parity-positivity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s3",
+      "contributor": null,
+      "identity": "collected:andrews-hopkins-2026-excedance-parity-positivity:3:s3",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b004f338e0135068e9be077ee3abb86442fc248c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b004f338e0135068e9be077ee3abb86442fc248c/D5/S3/Combinatorics/Partitions/AndrewsHopkinsExcedanceParityRefutation.lean"
+      },
+      "lineage": "collected:andrews-hopkins-2026-excedance-parity-positivity:s3",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "andrews-hopkins-2026-excedance-parity-positivity",
+      "scope": "in_scope",
+      "statement": "Let $p(n)$ count partitions of $n$ and $c_k(n)$ those with exactly $k$\nindices $i$ satisfying $\\lambda_i>i$, both zero for negative $n$.\nFor $k\\geq1$ and $n\\geq0$, the recurrence of \\cite[Corollary~12]{source}\nextends to the full range with these conventions,\n\\[\nc_k(n)=c_k(n-k)+c_k(n-k-1)-c_k(n-2k-1)+c_{k-1}(n-2k).\n\\]\nAlso $\\sum_{k\\geq0}c_k(n+k)=p(n)+p(n-1)$ for $n\\geq0$, as in\n\\cite[Corollary~10]{source}.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity",
+      "toolchain": null,
+      "version": 3,
+      "work": "andrews-hopkins-2026-excedance-parity-positivity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s4",
+      "contributor": null,
+      "identity": "collected:andrews-hopkins-2026-excedance-parity-positivity:3:s4",
+      "kind": "paper",
+      "label": "Theorem",
+      "lean_source": {
+        "revision": "b004f338e0135068e9be077ee3abb86442fc248c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b004f338e0135068e9be077ee3abb86442fc248c/D5/S3/Combinatorics/Partitions/AndrewsHopkinsExcedanceParityRefutation.lean"
+      },
+      "lineage": "collected:andrews-hopkins-2026-excedance-parity-positivity:s4",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "andrews-hopkins-2026-excedance-parity-positivity",
+      "scope": "in_scope",
+      "statement": "For partitions $\\lambda$ of weight $|\\lambda|$, let $e(\\lambda)$ and\n$b(\\lambda)$ count indices $i$ with $\\lambda_i>i$ and $\\lambda_i<i$,\nrespectively. Put $D_d(q)=\\prod_{j=1}^d(1-q^j)$.\nThe joint generating function $H=\\sum_\\lambda q^{|\\lambda|}w^{e(\\lambda)}z^{b(\\lambda)}$ is\n\\begin{equation}\nH(q,w,z)=1+\\sum_{d\\geq1}\n\\frac{q^{d^2}w^{d-1}(1-q^d+wq^d)}\n{D_d(q)\\prod_{j=1}^{d}(1-zq^j)}.\n\\end{equation}\nFor a fixed Durfee size $d\\geq1$, the signed deficiency counts with\n$d-1$ and $d$ excedances, respectively, have series\n\\begin{equation}\n\\frac{q^{d^2}(1-q^d)}{D_d(q^2)},\\qquad\n\\frac{q^{d^2+d}}{D_d(q^2)}.\n\\end{equation}\nHere each partition contributes its weight $q^{|\\lambda|}$ multiplied\nby $(-1)^{b(\\lambda)}$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity",
+      "toolchain": null,
+      "version": 3,
+      "work": "andrews-hopkins-2026-excedance-parity-positivity"
+    },
+    {
+      "attribution": null,
+      "authors": [
+        {
+          "affiliation": "ChronoAI Pte Ltd, Singapore",
+          "name": "Haobo Ma"
+        },
+        {
+          "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+          "name": "Wenlin Zhang"
+        }
+      ],
+      "claim": "s5",
+      "contributor": null,
+      "identity": "collected:andrews-hopkins-2026-excedance-parity-positivity:3:s5",
+      "kind": "paper",
+      "label": "Corollary",
+      "lean_source": {
+        "revision": "b004f338e0135068e9be077ee3abb86442fc248c",
+        "url": "https://github.com/the-omega-institute/trureturing/blob/b004f338e0135068e9be077ee3abb86442fc248c/D5/S3/Combinatorics/Partitions/AndrewsHopkinsExcedanceParityRefutation.lean"
+      },
+      "lineage": "collected:andrews-hopkins-2026-excedance-parity-positivity:s5",
+      "macros": {},
+      "next_step": "Formalization work is coordinated through the shared requests.",
+      "proof_basis": null,
+      "proof_state": "preparing",
+      "receipt": null,
+      "record": "andrews-hopkins-2026-excedance-parity-positivity",
+      "scope": "in_scope",
+      "statement": "For each $n,d\\geq0$, count a deficiency at each part $\\lambda_i<i$.\nThe even-minus-odd deficiency count among\npartitions of $n$ with Durfee size $d$ equals the number of\nself-conjugate partitions of $n$ with Durfee size $d$. This holds\neven when we prescribe, for every $1\\leq j\\leq d$, the total $m_j$\nof columns of height $j$ to the right and rows of length $j$ below.\nIn particular, setting\n$P(q)=\\prod_{j\\geq1}(1-q^j)^{-1}$ and\n$S(q)=\\prod_{j\\geq1}(1+q^{2j-1})$, the even and odd deficiency\ngenerating functions are $(P(q)+S(q))/2$ and $(P(q)-S(q))/2$.",
+      "status": "preparing",
+      "target_digest": null,
+      "title": "Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity",
+      "toolchain": null,
+      "version": 3,
+      "work": "andrews-hopkins-2026-excedance-parity-positivity"
+    }
+  ]
+}

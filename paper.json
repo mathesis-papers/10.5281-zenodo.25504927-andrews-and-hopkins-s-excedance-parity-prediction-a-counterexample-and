@@ -1,0 +1,69 @@
+{
+  "files": {
+    "pdf": {
+      "bytes": 73380,
+      "matches_public": true,
+      "path": "paper.pdf",
+      "public_sha256": "13c41ba84868cf92a4c4333b14fa2e6c816e4eba277033ce88aea0cb5546357d",
+      "sha256": "13c41ba84868cf92a4c4333b14fa2e6c816e4eba277033ce88aea0cb5546357d"
+    },
+    "source": {
+      "bytes": 10988,
+      "matches_public": true,
+      "path": "source.archive",
+      "public_sha256": "88afcab5368a004b6ba510a4d55a42ec2d991755eabf9a6698b7a8264d836329",
+      "sha256": "88afcab5368a004b6ba510a4d55a42ec2d991755eabf9a6698b7a8264d836329"
+    }
+  },
+  "source_identity": "Mathesis public projection",
+  "work": {
+    "abstract_text": "Applying the Durfee rectangle formula to the parity prediction of Andrews and Hopkins (arXiv:2611.00435v1, 30 October 2026, §2, p. 4, paragraph after Corollary 7 introducing Table 1), we find the first counterexample in the proposed range n ≥ 12 at n = 28. There are 1850 partitions with an even number of excedances and 1868 with an odd number, in agreement with Heinz's table in OEIS A353318. We combine the two statistics in Andrews and Hopkins's Theorems 6 and 13 and show that the signed deficiency count equals the self-conjugate count even at fixed Durfee size and fixed combined multiplicities outside the square. We also correct the parity formulas in Corollaries 7 and 15.",
+    "authors": [
+      {
+        "affiliation": "ChronoAI Pte Ltd, Singapore",
+        "name": "Haobo Ma"
+      },
+      {
+        "affiliation": "National University of Singapore; ChronoAI Pte Ltd, Singapore",
+        "name": "Wenlin Zhang"
+      }
+    ],
+    "concept_doi": null,
+    "current_version": 3,
+    "doi": null,
+    "kind": "note",
+    "lean_source": {
+      "revision": "b004f338e0135068e9be077ee3abb86442fc248c",
+      "url": "https://github.com/the-omega-institute/trureturing/blob/b004f338e0135068e9be077ee3abb86442fc248c/D5/S3/Combinatorics/Partitions/AndrewsHopkinsExcedanceParityRefutation.lean"
+    },
+    "license": "CC-BY-4.0",
+    "msc": [],
+    "pdf": {
+      "bytes": 73380,
+      "sha256": "13c41ba84868cf92a4c4333b14fa2e6c816e4eba277033ce88aea0cb5546357d",
+      "url": "/api/v1/collected-papers/andrews-hopkins-2026-excedance-parity-positivity/files/pdf?version=3"
+    },
+    "previous_version": null,
+    "publication": "public",
+    "published_on": "2026-12-21T21:37:27.753419779Z",
+    "record": "andrews-hopkins-2026-excedance-parity-positivity",
+    "repository_name": "10.5281-zenodo.25504927-andrews-and-hopkins-s-excedance-parity-prediction-a-counterexample-and",
+    "source": {
+      "bytes": 10988,
+      "sha256": "88afcab5368a004b6ba510a4d55a42ec2d991755eabf9a6698b7a8264d836329",
+      "url": "/api/v1/collected-papers/andrews-hopkins-2026-excedance-parity-positivity/files/source?version=3"
+    },
+    "title": "Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity",
+    "versions": [
+      {
+        "changelog": null,
+        "previous_version": null,
+        "published_on": "2026-12-21T21:37:27.753419779Z",
+        "revision": "3",
+        "version": 3,
+        "version_label": null
+      }
+    ],
+    "work": "andrews-hopkins-2026-excedance-parity-positivity"
+  }
+}

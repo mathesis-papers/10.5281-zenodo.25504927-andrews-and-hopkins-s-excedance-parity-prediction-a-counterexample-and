@@ -1,0 +1,22 @@
+n=12 even=  40 odd=  37 difference=   3
+n=13 even=  57 odd=  44 difference=  13
+n=14 even=  81 odd=  54 difference=  27
+n=15 even= 110 odd=  66 difference=  44
+n=16 even= 148 odd=  83 difference=  65
+n=17 even= 193 odd= 104 difference=  89
+n=18 even= 250 odd= 135 difference= 115
+n=19 even= 316 odd= 174 difference= 142
+n=20 even= 398 odd= 229 difference= 169
+n=21 even= 492 odd= 300 difference= 192
+n=22 even= 606 odd= 396 difference= 210
+n=23 even= 737 odd= 518 difference= 219
+n=24 even= 895 odd= 680 difference= 215
+n=25 even=1076 odd= 882 difference= 194
+n=26 even=1294 odd=1142 difference= 152
+n=27 even=1546 odd=1464 difference=  82
+n=28 even=1850 odd=1868 difference= -18
+Counts by k at n=28: 1, 196, 1690, 1672, 159
+Both finite calculations agree for every k at each 0 <= n <= 28.
+Joint counts agree for every Durfee size, excedance and deficiency count at each 0 <= n <= 28.
+The signed deficiency count equals the self-conjugate count at every Durfee size for 0 <= n <= 28.
+For every combined multiplicity vector through 28, both counts are 1 if all entries are even and 0 otherwise.
