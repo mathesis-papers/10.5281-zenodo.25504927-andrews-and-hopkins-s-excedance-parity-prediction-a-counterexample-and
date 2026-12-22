@@ -5,13 +5,15 @@
 Applying the Durfee rectangle formula to the parity prediction of Andrews and Hopkins (arXiv:2611.00435v1, 30 October 2026, §2, p. 4, paragraph after Corollary 7 introducing Table 1), we find the first counterexample in the proposed range n ≥ 12 at n = 28. There are 1850 partitions with an even number of excedances and 1868 with an odd number, in agreement with Heinz's table in OEIS A353318. We combine the two statistics in Andrews and Hopkins's Theorems 6 and 13 and show that the signed deficiency count equals the self-conjugate count even at fixed Durfee size and fixed combined multiplicities outside the square. We also correct the parity formulas in Corollaries 7 and 15.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25504929](https://doi.org/10.5281/zenodo.25504929)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25504927](https://doi.org/10.5281/zenodo.25504927)
 - License: CC-BY-4.0
 - Version: 3
 - Mathesis record: [andrews-hopkins-2026-excedance-parity-positivity](https://mathesis-omega-research.apps.chrono-ai.fun/papers/andrews-hopkins-2026-excedance-parity-positivity?version=3)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity. Mathesis, version 3. https://mathesis-omega-research.apps.chrono-ai.fun/papers/andrews-hopkins-2026-excedance-parity-positivity?version=3
+Haobo Ma, Wenlin Zhang (2026). Andrews and Hopkins's excedance parity prediction: a counterexample and joint counting identity. Mathesis, version 3. https://doi.org/10.5281/zenodo.25504929
 
 ## Statement progress
 
